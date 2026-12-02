@@ -23,4 +23,14 @@ jobs:
           echo "$(cat brok-linux-x86_64.sha256)  brok-linux-x86_64" | sha256sum -c
           mv brok-linux-x86_64 brok && chmod +x brok
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26
+      - name: Install dock-local (a commit the skills were written against)
+        run: |
+          git clone --quiet https://github.com/paulowdev/dock-local "$RUNNER_TEMP/dock-local"
+          git -C "$RUNNER_TEMP/dock-local" checkout --quiet 3b2b3f29bfddfef31f568885abfbe13ad3db9579
+          cd "$RUNNER_TEMP/dock-local" && npm ci --silent && npm run build --silent
+          mkdir -p "$RUNNER_TEMP/dockbin" && ln -s "$RUNNER_TEMP/dock-local/bin/dock.js" "$RUNNER_TEMP/dockbin/dock"
+          echo "$RUNNER_TEMP/dockbin" >> "$GITHUB_PATH"
       - run: scripts/check.sh
