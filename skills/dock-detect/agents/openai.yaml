@@ -1,0 +1,3 @@
+interface:
+  display_name: "Local Infrastructure Map"
+  short_description: "Map what each repository needs to run locally"
