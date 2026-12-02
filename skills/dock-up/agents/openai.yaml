@@ -1,0 +1,3 @@
+interface:
+  display_name: "Start Local Stack"
+  short_description: "Generate and start a repository's Docker stack with dock"
