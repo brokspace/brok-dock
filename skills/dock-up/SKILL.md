@@ -1,6 +1,7 @@
 ---
 name: dock-up
 description: Generate and start the local Docker Compose stack of one repository with dock, after the person agrees. Writes .dock/ in that repository.
+license: MIT
 disable-model-invocation: true
 ---
 
