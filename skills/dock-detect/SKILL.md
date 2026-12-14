@@ -1,6 +1,7 @@
 ---
 name: dock-detect
 description: Map the infrastructure each repository of the workspace needs to run locally (databases, brokers, caches, cloud services, external APIs), with evidence. Read only.
+license: MIT
 disable-model-invocation: true
 ---
 
