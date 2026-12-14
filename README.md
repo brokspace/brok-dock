@@ -39,4 +39,7 @@ Then `/dock-up` for the member you want to run.
 
 ## License
 
-MIT or Apache-2.0, at your option. dock-local is MIT licensed and is not part of this repository.
+Licensed under the [MIT license](LICENSE). Release v0.1.0 remains available under `MIT OR Apache-2.0`.
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in this
+repository by you shall be licensed under the MIT license, without any additional terms or conditions.
+dock-local is MIT licensed and is not part of this repository.
