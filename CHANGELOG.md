@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-17
+
+### Added
+
+- The release workflow (`.github/workflows/release.yml`, on a `v*` tag) builds `brok-dock-<version>.tar.gz`, the tagged tree with the prefix `brok-dock/`, attaches it to the release and gives it a GitHub artifact attestation (SLSA build provenance, signed keyless through Sigstore, `actions/attest-build-provenance` pinned by SHA). The Shard Hub verifies it for the signature and provenance of the version. Check it with `gh attestation verify <asset> -R brokspace/brok-dock` ([#15](https://github.com/brokspace/brok-dock/issues/15)).
+- `Hub evidence` workflow (`.github/workflows/hub-evidence.yml`, run by hand on the release tag after the version is published): calls the trusted checker workflow of [brok-shard-check](https://github.com/brokspace/brok-shard-check), which checks the version and records the result on the Hub (Hub Policy Passed).
+
+### Changed
+
+- Release assets are built by the workflow instead of by hand.
+
 ## [0.1.1] - 2026-12-15
 
 ### Changed
